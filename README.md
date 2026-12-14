@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QubeGrid — Storefront Theme Customization Interface
 
-## Getting Started
+A frontend storefront theme customizer built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. Users can customize branding, colors, typography, header/navigation, hero section, featured products, and footer content while seeing instant updates in a responsive Desktop and Mobile live preview. All state is managed locally in the browser using React context, hooks, mock data, and `localStorage` without requiring a backend.
 
-First, run the development server:
+## Live Demo & Repository
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Live Deployment:** `https://qubegrid-theme-customizer.vercel.app/`
+- **GitHub Repository:** `https://github.com/<your-username>/<your-repo-name>`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Core Live Preview & Customization
+- **Instant Live Preview:** Changes to store settings, text, toggles, colors, fonts, and sections update the storefront immediately without page reloads.
+- **Desktop & Mobile Preview Modes:** Switch between full-width desktop view and mobile preview frame.
+- **Dynamic Theme Colors & Typography:** Updates `--theme-primary` and `--theme-secondary` CSS variables along with selectable Google Fonts (`Inter`, `Poppins`, `Roboto`, `Playfair Display`).
+- **Section Visibility & Product Controls:** Enable/disable Hero and Featured Products sections, edit navigation menus and social links, adjust displayed product count, and toggle featured products.
+- **Browser Persistence:** Automatically saves theme state to `localStorage` and restores it on reload.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Bonus Features Implemented
+- **Undo / Redo History:** Step backward and forward through theme edits via toolbar buttons or keyboard shortcuts (`Ctrl+Z` / `Ctrl+Y`, and `Cmd+Z` / `Cmd+Shift+Z` on macOS).
+- **Section Reordering:** Reorder storefront main sections (`hero` and `products`) using drag-and-drop or up/down buttons.
+- **Local Image Upload Preview:** Select local image files via `FileReader` (with file type and size validation) or enter an image URL for the header logo and hero background with no backend upload API.
+- **Reusable Dynamic Form Renderer:** Renders configuration-driven form fields (`text`, `textarea`, `color`, `select`, `toggle`, `image`) with conditional visibility and grid column spans.
+- **Smooth Preview Mode Transitions:** Uses smooth CSS transitions when switching between Desktop and Mobile preview modes.
+- **Reset Confirmation Dialog:** Displays a custom modal dialog asking for confirmation before discarding customizations and resetting to default values.
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Icons:** `lucide-react`
+- **State & Storage:** React Context, React Hooks (`useState`, `useEffect`, `useCallback`, `useMemo`), Mock Data, Browser `localStorage`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Getting Started Locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Prerequisites
+- **Node.js** (v18.18 or later recommended)
+- **npm** (or `pnpm` / `yarn`)
 
-## Deploy on Vercel
+### Installation & Running
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
+   cd <your-repo-name>
