@@ -42,5 +42,5 @@ A frontend storefront theme customizer built with **Next.js (App Router)**, **Ty
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
-   cd <your-repo-name>
+   git clone [https://github.com/koli0067/qubegrid-theme-customizer.git](https://github.com/koli0067/qubegrid-theme-customizer.git)
+   cd qubegrid-theme-customizer
