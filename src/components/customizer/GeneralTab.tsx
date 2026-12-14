@@ -1,51 +1,68 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useTheme } from '@/context/ThemeContext';
-import { FontOption } from '@/types/theme';
-import { TextInput, ColorPicker, FieldWrapper } from '@/components/ui/FormControls';
+import { FontOption, ThemeConfig } from '@/types/theme';
+import {
+  DynamicFormRenderer,
+  DynamicFieldConfig,
+} from '@/components/ui/DynamicFormRenderer';
+
+type GeneralValues = ThemeConfig['general'];
 
 const FONT_OPTIONS: FontOption[] = ['Inter', 'Poppins', 'Roboto', 'Playfair Display'];
 
 export function GeneralTab() {
   const { theme, updateSection } = useTheme();
-  const { storeName, primaryColor, secondaryColor, font } = theme.general;
+
+  const fields = useMemo<DynamicFieldConfig<GeneralValues>[]>(
+    () => [
+      {
+        key: 'storeName',
+        label: 'Store Name',
+        type: 'text',
+        placeholder: 'Enter store name',
+        colSpan: 2,
+      },
+      {
+        key: 'primaryColor',
+        label: 'Primary Color',
+        type: 'color',
+        colSpan: 1,
+      },
+      {
+        key: 'secondaryColor',
+        label: 'Secondary Color',
+        type: 'color',
+        colSpan: 1,
+      },
+      {
+        key: 'font',
+        label: 'Font Selection',
+        type: 'select',
+        description: 'Applies across the live storefront preview',
+        options: FONT_OPTIONS.map((fontName) => ({
+          label: fontName,
+          value: fontName,
+        })),
+        colSpan: 2,
+      },
+    ],
+    []
+  );
+
+  const handleFieldChange = <K extends keyof GeneralValues>(
+    key: K,
+    value: GeneralValues[K]
+  ) => {
+    updateSection('general', { [key]: value } as Partial<GeneralValues>);
+  };
 
   return (
-    <div className="space-y-5">
-      <TextInput
-        label="Store Name"
-        placeholder="Enter store name"
-        value={storeName}
-        onChange={(e) => updateSection('general', { storeName: e.target.value })}
-      />
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <ColorPicker
-          label="Primary Color"
-          value={primaryColor}
-          onChange={(color) => updateSection('general', { primaryColor: color })}
-        />
-        <ColorPicker
-          label="Secondary Color"
-          value={secondaryColor}
-          onChange={(color) => updateSection('general', { secondaryColor: color })}
-        />
-      </div>
-
-      <FieldWrapper label="Font Selection" description="Applies across the live storefront preview">
-        <select
-          value={font}
-          onChange={(e) => updateSection('general', { font: e.target.value as FontOption })}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 shadow-2xs focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
-        >
-          {FONT_OPTIONS.map((fontName) => (
-            <option key={fontName} value={fontName}>
-              {fontName}
-            </option>
-          ))}
-        </select>
-      </FieldWrapper>
-    </div>
+    <DynamicFormRenderer<GeneralValues>
+      fields={fields}
+      values={theme.general}
+      onFieldChange={handleFieldChange}
+    />
   );
 }

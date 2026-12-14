@@ -1,21 +1,33 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 
 export function StoreHero() {
-  const { theme } = useTheme();
+  const { theme, showToast } = useTheme();
   const { enabled, heading, subheading, backgroundImageUrl, buttonText, buttonUrl } = theme.hero;
+  const [imageError, setImageError] = useState(false);
+
+  useEffect(() => {
+    setImageError(false);
+  }, [backgroundImageUrl]);
 
   if (!enabled) return null;
 
+  const handleHeroCta = (e: React.MouseEvent) => {
+    e.preventDefault();
+    document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
+    showToast(`Clicked "${buttonText}" (${buttonUrl || '#'})`);
+  };
+
   return (
     <section className="relative overflow-hidden bg-slate-900 text-white">
-      {backgroundImageUrl && (
+      {backgroundImageUrl && !imageError && (
         <img
           src={backgroundImageUrl}
           alt={heading}
+          onError={() => setImageError(true)}
           className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
         />
       )}
@@ -33,6 +45,7 @@ export function StoreHero() {
             <div className="pt-2">
               <a
                 href={buttonUrl || '#'}
+                onClick={handleHeroCta}
                 style={{ backgroundColor: 'var(--theme-primary)' }}
                 className="inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
               >

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { TextInput, ToggleSwitch, FieldWrapper } from '@/components/ui/FormControls';
+import { LocalImageInput } from '@/components/ui/LocalImageInput';
 
 export function HeaderTab() {
   const { theme, updateSection } = useTheme();
@@ -44,12 +45,13 @@ export function HeaderTab() {
 
   return (
     <div className="space-y-5">
-      <TextInput
-        label="Logo URL"
+      <LocalImageInput
+        label="Logo Image"
         placeholder="https://example.com/logo.png"
-        description="Leave empty to display the store name as text logo"
+        description="Upload a local image or paste a URL. Leave empty to show store name."
         value={logoUrl}
-        onChange={(e) => updateSection('header', { logoUrl: e.target.value })}
+        onChange={(nextUrl) => updateSection('header', { logoUrl: nextUrl })}
+        maxSizeMB={1}
       />
 
       <ToggleSwitch

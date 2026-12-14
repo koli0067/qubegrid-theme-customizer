@@ -1,9 +1,34 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTheme } from '@/context/ThemeContext';
 import { MOCK_PRODUCTS } from '@/data/mockData';
 import { TextInput, ToggleSwitch, FieldWrapper } from '@/components/ui/FormControls';
+
+function ProductThumb({ src, alt }: { src: string; alt: string }) {
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
+
+  if (!src || hasError) {
+    return (
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-slate-100 text-[10px] font-medium text-slate-400">
+        N/A
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setHasError(true)}
+      className="h-9 w-9 shrink-0 rounded object-cover bg-slate-100"
+    />
+  );
+}
 
 export function ProductsTab() {
   const { theme, updateSection } = useTheme();
@@ -77,11 +102,7 @@ export function ProductsTab() {
                     onChange={() => toggleProductSelection(product.id)}
                     className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                   />
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="h-9 w-9 rounded object-cover shrink-0 bg-slate-100"
-                  />
+                  <ProductThumb src={product.image} alt={product.name} />
                   <div className="truncate">
                     <p className="truncate text-xs font-medium text-slate-800">{product.name}</p>
                     <p className="text-[11px] text-slate-500">${product.price.toFixed(2)}</p>

@@ -4,6 +4,8 @@ export type PreviewMode = 'desktop' | 'mobile';
 
 export type ActiveTab = 'general' | 'header' | 'hero' | 'products' | 'footer';
 
+export type StoreSectionId = 'hero' | 'products';
+
 export interface NavItem {
   id: string;
   label: string;
@@ -57,4 +59,5 @@ export interface ThemeConfig {
     socialLinks: SocialLink[];
     copyrightText: string;
   };
+  sectionOrder: StoreSectionId[];
 }

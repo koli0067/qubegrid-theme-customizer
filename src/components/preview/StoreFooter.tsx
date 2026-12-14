@@ -4,12 +4,26 @@ import React from 'react';
 import { Globe, Share2, MessageCircle, Video } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 
-const SOCIAL_ICONS = {
+const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   facebook: Globe,
   instagram: Share2,
   twitter: MessageCircle,
   youtube: Video,
 };
+
+function getSafeHref(url?: string): string {
+  if (!url) return '#';
+  const trimmed = url.trim();
+  if (
+    trimmed.startsWith('#') ||
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('http://')
+  ) {
+    return trimmed;
+  }
+  return '#';
+}
 
 export function StoreFooter() {
   const { theme } = useTheme();
@@ -34,11 +48,12 @@ export function StoreFooter() {
 
           <div className="flex items-center gap-3">
             {socialLinks.map((social) => {
-              const Icon = SOCIAL_ICONS[social.platform];
+              const Icon = SOCIAL_ICONS[social.platform] || Globe;
+              const safeHref = getSafeHref(social.url);
               return (
                 <a
                   key={social.id}
-                  href={social.url || '#'}
+                  href={safeHref}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={social.platform}

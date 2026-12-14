@@ -105,4 +105,5 @@ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
     ],
     copyrightText: '© 2026 Qube Store. All rights reserved.',
   },
+  sectionOrder: ['hero', 'products'],
 };

@@ -92,13 +92,17 @@ interface ColorPickerProps {
   onChange: (color: string) => void;
 }
 
+const HEX_6_REGEX = /^#[0-9A-Fa-f]{6}$/;
+
 export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
+  const safePickerValue = HEX_6_REGEX.test(value) ? value : '#000000';
+
   return (
     <FieldWrapper label={label}>
       <div className="flex items-center gap-2.5 rounded-lg border border-slate-200 bg-white p-2">
         <input
           type="color"
-          value={value}
+          value={safePickerValue}
           onChange={(e) => onChange(e.target.value)}
           className="h-8 w-10 cursor-pointer rounded border-0 bg-transparent p-0"
         />

@@ -1,12 +1,44 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useTheme } from '@/context/ThemeContext';
-import { TextInput, TextArea, FieldWrapper } from '@/components/ui/FormControls';
+import { ThemeConfig } from '@/types/theme';
+import { FieldWrapper } from '@/components/ui/FormControls';
+import {
+  DynamicFormRenderer,
+  DynamicFieldConfig,
+} from '@/components/ui/DynamicFormRenderer';
+
+type FooterValues = Pick<ThemeConfig['footer'], 'description' | 'copyrightText'>;
 
 export function FooterTab() {
   const { theme, updateSection } = useTheme();
   const { description, socialLinks, copyrightText } = theme.footer;
+
+  const fields = useMemo<DynamicFieldConfig<FooterValues>[]>(
+    () => [
+      {
+        key: 'description',
+        label: 'Footer Description',
+        type: 'textarea',
+        colSpan: 2,
+      },
+      {
+        key: 'copyrightText',
+        label: 'Copyright Text',
+        type: 'text',
+        colSpan: 2,
+      },
+    ],
+    []
+  );
+
+  const handleFieldChange = <K extends keyof FooterValues>(
+    key: K,
+    value: FooterValues[K]
+  ) => {
+    updateSection('footer', { [key]: value } as Partial<ThemeConfig['footer']>);
+  };
 
   const handleSocialUrlChange = (id: string, newUrl: string) => {
     const updated = socialLinks.map((link) =>
@@ -17,10 +49,10 @@ export function FooterTab() {
 
   return (
     <div className="space-y-5">
-      <TextArea
-        label="Footer Description"
-        value={description}
-        onChange={(e) => updateSection('footer', { description: e.target.value })}
+      <DynamicFormRenderer<FooterValues>
+        fields={fields}
+        values={{ description, copyrightText }}
+        onFieldChange={handleFieldChange}
       />
 
       <FieldWrapper label="Social Media Links">
@@ -41,12 +73,6 @@ export function FooterTab() {
           ))}
         </div>
       </FieldWrapper>
-
-      <TextInput
-        label="Copyright Text"
-        value={copyrightText}
-        onChange={(e) => updateSection('footer', { copyrightText: e.target.value })}
-      />
     </div>
   );
 }

@@ -3,27 +3,32 @@
 import React from 'react';
 import { Monitor, Smartphone } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import { StoreSectionId } from '@/types/theme';
 import { StoreHeader } from './StoreHeader';
 import { StoreHero } from './StoreHero';
 import { StoreProducts } from './StoreProducts';
 import { StoreFooter } from './StoreFooter';
 
-const FONT_CLASS_MAP: Record<string, string> = {
-  Inter: 'font-sans',
-  Poppins: 'font-sans tracking-wide',
-  Roboto: 'font-sans',
-  'Playfair Display': 'font-serif',
+const FONT_FAMILY_MAP: Record<string, string> = {
+  Inter: 'var(--font-inter), ui-sans-serif, system-ui, sans-serif',
+  Poppins: 'var(--font-poppins), ui-sans-serif, system-ui, sans-serif',
+  Roboto: 'var(--font-roboto), ui-sans-serif, system-ui, sans-serif',
+  'Playfair Display': 'var(--font-playfair), Georgia, serif',
+};
+
+const SECTION_COMPONENTS: Record<StoreSectionId, React.ComponentType> = {
+  hero: StoreHero,
+  products: StoreProducts,
 };
 
 export function PreviewContainer() {
   const { theme, previewMode, setPreviewMode } = useTheme();
 
-  const cssVariables = {
+  const previewStyle = {
     '--theme-primary': theme.general.primaryColor,
     '--theme-secondary': theme.general.secondaryColor,
+    fontFamily: FONT_FAMILY_MAP[theme.general.font] || FONT_FAMILY_MAP.Inter,
   } as React.CSSProperties;
-
-  const fontClass = FONT_CLASS_MAP[theme.general.font] || 'font-sans';
 
   return (
     <section className="flex flex-1 flex-col bg-slate-100/90 overflow-hidden">
@@ -66,8 +71,8 @@ export function PreviewContainer() {
       {/* Canvas Area */}
       <div className="flex-1 overflow-y-auto p-4 sm:p-6 flex justify-center items-start">
         <div
-          style={cssVariables}
-          className={`flex min-h-full flex-col bg-white shadow-lg transition-all duration-300 ${fontClass} ${
+          style={previewStyle}
+          className={`flex min-h-full flex-col bg-white shadow-lg transition-all duration-300 ${
             previewMode === 'mobile'
               ? 'w-[375px] rounded-[28px] border-[8px] border-slate-800 overflow-hidden'
               : 'w-full rounded-xl border border-slate-200 overflow-hidden'
@@ -75,8 +80,11 @@ export function PreviewContainer() {
         >
           <StoreHeader />
           <main className="flex-1">
-            <StoreHero />
-            <StoreProducts />
+            {theme.sectionOrder.map((sectionId) => {
+              const SectionComponent = SECTION_COMPONENTS[sectionId];
+              if (!SectionComponent) return null;
+              return <SectionComponent key={sectionId} />;
+            })}
           </main>
           <StoreFooter />
         </div>
