@@ -5,7 +5,7 @@ A frontend storefront theme customizer built with **Next.js (App Router)**, **Ty
 ## Live Demo & Repository
 
 - **Live Deployment:** `https://qubegrid-theme-customizer.vercel.app/`
-- **GitHub Repository:** `https://github.com/<your-username>/<your-repo-name>`
+- **GitHub Repository:** `https://github.com/koli0067/qubegrid-theme-customizer`
 
 ## Key Features
 
